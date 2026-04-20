@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+*.egg-info/
+
+# Env
+.env
+.env.*
+
+# Pytest
+.pytest_cache/
+
+# IDE
+.idea/
+.vscode/
+.claude/
+
+# graphify
+graphify-out/

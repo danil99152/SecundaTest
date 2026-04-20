@@ -1,0 +1,53 @@
+### Create payment
+POST http://localhost:8000/api/v1/payments
+Content-Type: application/json
+X-API-Key: secret-api-key
+Idempotency-Key: test-key-001
+
+{
+  "amount": "100.50",
+  "currency": "RUB",
+  "description": "Test payment",
+  "metadata": {"order_id": "42"},
+  "webhook_url": "https://webhook.site/your-id"
+}
+
+###
+
+### Get payment (replace with actual payment_id from response above)
+GET http://localhost:8000/api/v1/payments/REPLACE_WITH_PAYMENT_ID
+X-API-Key: secret-api-key
+
+###
+
+### Idempotency check — same key returns same payment, ignores different body
+POST http://localhost:8000/api/v1/payments
+Content-Type: application/json
+X-API-Key: secret-api-key
+Idempotency-Key: test-key-001
+
+{
+  "amount": "999.00",
+  "currency": "USD",
+  "description": "Different request, same key",
+  "metadata": {},
+  "webhook_url": "https://webhook.site/your-id"
+}
+
+###
+
+### Wrong API key → 401
+POST http://localhost:8000/api/v1/payments
+Content-Type: application/json
+X-API-Key: wrong-key
+Idempotency-Key: test-key-002
+
+{
+  "amount": "1.00",
+  "currency": "EUR",
+  "description": "Bad auth",
+  "metadata": {},
+  "webhook_url": "https://webhook.site/your-id"
+}
+
+###
